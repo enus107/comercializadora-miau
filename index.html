@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comercializadora MIAU — Catálogo de Productos</title>
+  <meta name="description" content="Explora el catálogo de Comercializadora MIAU. Productos de hogar, ventiladores, lámparas, reflectores y ropa. Compra en línea con los mejores precios.">
+  <meta property="og:title" content="Comercializadora MIAU — Catálogo de Productos">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#" class="navbar__brand" id="brand-link">
+        <img src="assets/img/logo.png" alt="Logo Comercializadora MIAU" class="navbar__logo">
+        <h1 class="navbar__title">MIAU <span>Catálogo</span></h1>
+      </a>
+      <div class="navbar__actions">
+        <div class="navbar__search">
+          <input type="text" class="navbar__search-input" id="search-input" placeholder="Buscar productos...">
+          <button class="navbar__search-btn" id="search-toggle" aria-label="Buscar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+        </div>
+        <button class="navbar__cart-btn" id="cart-btn" aria-label="Carrito">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+          <span class="navbar__cart-badge" id="cart-badge" style="display:none;">0</span>
+        </button>
+        <button class="navbar__admin-btn" id="admin-login-btn" aria-label="Administrador">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="container hero__content">
+      <div class="hero__badge">🐱 Catálogo Oficial</div>
+      <h2 class="hero__title">Encuentra los mejores <span>productos</span> para tu hogar</h2>
+      <p class="hero__subtitle">Comercializadora MIAU te ofrece una amplia variedad de productos de calidad: ventiladores, lámparas, artículos para el hogar y ropa. ¡Todo al mejor precio!</p>
+      <a href="#catalogo" class="hero__cta">
+        Explorar Catálogo
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <div class="hero__stats">
+        <div>
+          <div class="hero__stat-value" id="stat-products">0</div>
+          <div class="hero__stat-label">Productos</div>
+        </div>
+        <div>
+          <div class="hero__stat-value">5</div>
+          <div class="hero__stat-label">Categorías</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NOVEDADES ===== -->
+  <section class="new-arrivals" id="novedades">
+    <div class="container">
+      <div class="new-arrivals__header">
+        <div>
+          <h2 class="new-arrivals__title">🆕 Novedades</h2>
+          <p class="new-arrivals__subtitle">Los productos más recientes en nuestro catálogo</p>
+        </div>
+        <div class="new-arrivals__nav">
+          <button class="new-arrivals__arrow" id="arrivals-prev" aria-label="Anterior">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="new-arrivals__arrow" id="arrivals-next" aria-label="Siguiente">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="new-arrivals__track-wrapper">
+        <div class="new-arrivals__track" id="arrivals-track"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORIES ===== -->
+  <section class="categories" id="categories">
+    <div class="container">
+      <div class="categories__scroll" id="category-tabs"></div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTS ===== -->
+  <section class="products" id="catalogo">
+    <div class="container">
+      <div class="products__header">
+        <div class="products__count" id="products-count"></div>
+        <div class="products__sort">
+          <label for="sort-select">Ordenar:</label>
+          <select id="sort-select" class="form-select" style="width:auto;">
+            <option value="relevant">Más relevantes</option>
+            <option value="newest">Más recientes</option>
+            <option value="price-asc">Menor precio</option>
+            <option value="price-desc">Mayor precio</option>
+            <option value="name-asc">A – Z</option>
+            <option value="name-desc">Z – A</option>
+          </select>
+        </div>
+      </div>
+      <div class="products__grid" id="products-grid"></div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT BAR ===== -->
+  <section class="contact-bar reveal">
+    <div class="container contact-bar__inner">
+      <div class="contact-bar__info">
+        <h3>¿Tienes preguntas? ¡Contáctanos!</h3>
+        <p>Estamos para ayudarte con tu pedido o cualquier duda.</p>
+      </div>
+      <a href="tel:+527712153349" class="contact-bar__phone">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +52 77 1215 3349
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <img src="assets/img/logo.png" alt="Logo MIAU" class="footer__logo">
+          <span class="footer__name">Comercializadora MIAU</span>
+        </div>
+        <div class="footer__links">
+          <a href="#catalogo">Catálogo</a>
+          <a href="tel:+527712153349">Contacto</a>
+          <a href="https://wa.me/527712153349" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <p class="footer__copy">© 2026 Comercializadora MIAU. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ===== ADMIN BAR ===== -->
+  <div class="admin-bar" id="admin-bar">
+    <div class="container admin-bar__inner">
+      <div class="admin-bar__left">
+        <div class="admin-bar__indicator">Modo Administrador</div>
+      </div>
+      <div class="admin-bar__actions">
+        <button class="admin-bar__btn admin-bar__btn--add" id="add-product-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Agregar Producto
+        </button>
+        <button class="admin-bar__btn admin-bar__btn--logout" id="admin-logout-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Cerrar Sesión
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LOGIN MODAL ===== -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal">
+      <div class="modal__header">
+        <span></span>
+        <button class="modal__close" id="login-close">✕</button>
+      </div>
+      <div class="login-icon">🔐</div>
+      <h3 class="login-title">Panel de Administración</h3>
+      <p class="login-subtitle">Ingresa tus credenciales para gestionar el catálogo</p>
+      <div class="login-error" id="login-error">Usuario o contraseña incorrectos</div>
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="login-user">Usuario</label>
+          <input type="text" class="form-input" id="login-user" placeholder="Ingresa tu usuario" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-pass">Contraseña</label>
+          <input type="password" class="form-input" id="login-pass" placeholder="Ingresa tu contraseña" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full btn--lg">Iniciar Sesión</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== PRODUCT FORM MODAL ===== -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 class="modal__title" id="product-modal-title">Agregar Producto</h3>
+        <button class="modal__close" id="product-modal-close">✕</button>
+      </div>
+      <form id="product-form">
+        <input type="hidden" id="product-edit-id">
+        <div class="form-group">
+          <label class="form-label" for="product-name">Nombre del producto *</label>
+          <input type="text" class="form-input" id="product-name" placeholder="Ej: Ventilador de Torre Premium" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="product-category">Categoría *</label>
+          <select class="form-select" id="product-category" required>
+            <option value="">Seleccionar categoría</option>
+            <option value="Hogar">Hogar</option>
+            <option value="Ventiladores">Ventiladores</option>
+            <option value="Lámparas y reflector">Lámparas y reflector</option>
+            <option value="Ropa">Ropa</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="product-price">Precio (MXN) *</label>
+          <input type="number" class="form-input" id="product-price" placeholder="0.00" min="0" step="0.01" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="product-desc">Descripción</label>
+          <textarea class="form-textarea" id="product-desc" placeholder="Describe las características del producto..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Imagen del producto</label>
+          <div id="image-preview-area" style="display:none;"></div>
+          <label class="form-file-upload" id="file-upload-area">
+            <div class="form-file-upload__icon">📷</div>
+            <div class="form-file-upload__text">
+              <strong>Click para subir</strong> o arrastra una imagen
+            </div>
+            <input type="file" id="product-image" accept="image/*" style="display:none;">
+          </label>
+        </div>
+        <div style="display:flex;gap:12px;">
+          <button type="button" class="btn btn--outline btn--full" id="product-cancel-btn">Cancelar</button>
+          <button type="submit" class="btn btn--accent btn--full" id="product-submit-btn">Guardar Producto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== PRODUCT DETAIL MODAL ===== -->
+  <div class="modal-overlay detail-modal" id="detail-modal">
+    <div class="modal">
+      <div class="modal__header">
+        <span></span>
+        <button class="modal__close" id="detail-close">✕</button>
+      </div>
+      <img class="detail-modal__image" id="detail-image" src="" alt="">
+      <div class="detail-modal__category" id="detail-category"></div>
+      <h3 class="detail-modal__name" id="detail-name"></h3>
+      <p class="detail-modal__desc" id="detail-desc"></p>
+      <div class="detail-modal__price-row">
+        <div class="detail-modal__price" id="detail-price"></div>
+      </div>
+      <!-- Quantity Selector -->
+      <div class="qty-row" id="detail-qty-row">
+        <label class="qty-row__label">Cantidad:</label>
+        <div class="qty-selector">
+          <button type="button" class="qty-selector__btn" id="detail-qty-minus">−</button>
+          <input type="number" class="qty-selector__input" id="detail-qty" value="1" min="1" max="99">
+          <button type="button" class="qty-selector__btn" id="detail-qty-plus">+</button>
+        </div>
+      </div>
+      <div class="detail-modal__actions">
+        <button class="detail-modal__add-cart" id="detail-add-cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+          Agregar al Carrito
+        </button>
+        <a href="#" class="detail-modal__whatsapp" id="detail-whatsapp" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Compra Directa
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CART MODAL ===== -->
+  <div class="modal-overlay" id="cart-modal">
+    <div class="modal cart-modal">
+      <div class="modal__header">
+        <h3 class="modal__title">🛒 Mi Carrito</h3>
+        <button class="modal__close" id="cart-modal-close">✕</button>
+      </div>
+      <div id="cart-items-container">
+        <!-- Cart items rendered by JS -->
+      </div>
+      <div class="cart-footer" id="cart-footer" style="display:none;">
+        <div class="cart-footer__total">
+          <span>Total:</span>
+          <strong id="cart-total">$0.00</strong>
+        </div>
+        <div class="cart-footer__actions">
+          <button class="btn btn--outline btn--full btn--sm" id="cart-clear-btn">Vaciar Carrito</button>
+          <button class="btn btn--primary btn--full" id="cart-whatsapp-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Enviar Pedido por WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DELETE CONFIRM MODAL ===== -->
+  <div class="modal-overlay" id="delete-modal">
+    <div class="modal" style="max-width:400px; text-align:center;">
+      <div style="font-size:3rem; margin-bottom:16px;">⚠️</div>
+      <h3 class="login-title" style="font-size:1.3rem;">¿Eliminar producto?</h3>
+      <p class="login-subtitle">Esta acción no se puede deshacer.</p>
+      <p style="font-weight:600; color:var(--text); margin-bottom:24px;" id="delete-product-name"></p>
+      <div style="display:flex;gap:12px;">
+        <button class="btn btn--outline btn--full" id="delete-cancel">Cancelar</button>
+        <button class="btn btn--danger btn--full" id="delete-confirm">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
