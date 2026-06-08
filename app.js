@@ -66,7 +66,7 @@ let currentDetailId = null;
 
 const ADMIN_USER = "admin";
 const ADMIN_PASS = "miau2026";
-const PHONE = "527712153349";
+const PHONE = "525634581881";
 
 // ─── Init ───
 document.addEventListener("DOMContentLoaded", () => {
