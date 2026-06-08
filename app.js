@@ -2,15 +2,57 @@
 
 // ─── Default product data ───
 const DEFAULT_PRODUCTS = [
-  { id: 1, name: "Ventilador de Techo LED Premium", category: "Ventiladores", price: 2499, description: "Ventilador de techo con luz LED integrada, 3 velocidades, control remoto incluido. Diseño moderno con aspas blancas silenciosas. Ideal para salas y recámaras.", image: "assets/img/fan.png", createdAt: Date.now() - 86400000 * 7 },
-  { id: 2, name: "Ventilador de Torre Digital", category: "Ventiladores", price: 1899, description: "Ventilador de torre con pantalla digital, oscilación de 70°, temporizador programable de hasta 8 horas. Ultra silencioso con 3 modos de ventilación.", image: "assets/img/tower-fan.png", createdAt: Date.now() - 86400000 * 6 },
-  { id: 3, name: "Ventilador de Escritorio Compacto", category: "Ventiladores", price: 649, description: "Ventilador de escritorio compacto con acabado mate negro, cabezal inclinable y 3 velocidades. Perfecto para oficinas y espacios pequeños.", image: "assets/img/desk-fan.png", createdAt: Date.now() - 86400000 * 5 },
-  { id: 4, name: "Lámpara de Pie Escandinava LED", category: "Lámparas y reflector", price: 3299, description: "Elegante lámpara de pie con diseño escandinavo minimalista, luz LED cálida regulable. Base de madera natural y pantalla de tela premium.", image: "assets/img/lamp.png", createdAt: Date.now() - 86400000 * 4 },
-  { id: 5, name: "Lámpara de Mesa Brass Edition", category: "Lámparas y reflector", price: 1499, description: "Lámpara de mesa con base de latón dorado y pantalla de tela beige. Luz ambiental cálida perfecta para escritorios y mesas de noche.", image: "assets/img/table-lamp.png", createdAt: Date.now() - 86400000 * 3 },
-  { id: 6, name: "Reflector LED Profesional 50W", category: "Lámparas y reflector", price: 899, description: "Reflector LED de alta potencia, 50W, resistente al agua IP65, acabado negro industrial. Ideal para exteriores, jardines y fachadas.", image: "assets/img/reflector.png", createdAt: Date.now() - 86400000 * 2 },
-  { id: 7, name: "Set Decorativo Escandinavo", category: "Hogar", price: 1299, description: "Set de decoración para el hogar con jarrón de cerámica y porta velas en tonos tierra. Diseño minimalista escandinavo que transforma cualquier espacio.", image: "assets/img/home-decor.png", createdAt: Date.now() - 86400000 },
-  { id: 8, name: "Chamarra Casual Urbana", category: "Ropa", price: 1799, description: "Chamarra casual de corte moderno en color azul marino. Tela resistente al agua con forro interior suave. Disponible en tallas S a XXL.", image: "assets/img/jacket.png", createdAt: Date.now() - 3600000 },
-  { id: 9, name: "Playera Premium Básica Blanca", category: "Ropa", price: 399, description: "Playera de algodón pima 100%, corte regular, suave al tacto. La base perfecta para cualquier outfit. Disponible en todas las tallas.", image: "assets/img/tshirt.png", createdAt: Date.now() }
+  { id: 1, name: "Espejo Con Luz", category: "Belleza", price: 160, description: "Espejo Con Luz", image: "images/IMG-20260607-WA0036.jpg", createdAt: Date.now() },
+  { id: 2, name: "Tablero Pizarrón", category: "Oficina", price: 120, description: "Tablero Pizarrón", image: "images/IMG-20260607-WA0037.jpg", createdAt: Date.now() },
+  { id: 3, name: "Cámara para auto DVR", category: "Accesorios", price: 150, description: "Cámara para auto (Vehicle Blackbox DVR)", image: "images/IMG-20260607-WA0038.jpg", createdAt: Date.now() },
+  { id: 4, name: "Masajeador", category: "Salud", price: 390, description: "Masajeador", image: "images/IMG-20260607-WA0039.jpg", createdAt: Date.now() },
+  { id: 5, name: "Lámpara Con Aspas", category: "Hogar", price: 200, description: "Lámpara Con Aspas", image: "images/IMG-20260607-WA0040.jpg", createdAt: Date.now() },
+  { id: 6, name: "Extensión / Regleta", category: "Hogar", price: 120, description: "Extensión/Regleta amarilla (Power socket)", image: "images/IMG-20260607-WA0041.jpg", createdAt: Date.now() },
+  { id: 7, name: "Vaso Capibara", category: "Hogar", price: 60, description: "Vaso Capibara", image: "images/IMG-20260607-WA0042.jpg", createdAt: Date.now() },
+  { id: 8, name: "Termo Futbol", category: "Hogar", price: 170, description: "Termo Futbol", image: "images/IMG-20260607-WA0043.jpg", createdAt: Date.now() },
+  { id: 9, name: "Repetidor WiFi", category: "Tecnología", price: 190, description: "Repetidor WiFi", image: "images/IMG-20260607-WA0044.jpg", createdAt: Date.now() },
+  { id: 10, name: "Cinta doble cara", category: "Hogar", price: 30, description: "Cinta doble cara", image: "images/IMG-20260607-WA0045.jpg", createdAt: Date.now() },
+  { id: 11, name: "Lámpara de ventilador RGB", category: "Hogar", price: 370, description: "Lámpara de ventilador (Blanco+RGB)", image: "images/IMG-20260607-WA0046.jpg", createdAt: Date.now() },
+  { id: 12, name: "Secadora Multifuncional", category: "Belleza", price: 240, description: "Secadora Multifuncional", image: "images/IMG-20260607-WA0047.jpg", createdAt: Date.now() },
+  { id: 13, name: "Ventilador Humidificador", category: "Hogar", price: 220, description: "Ventilador Humidificador", image: "images/IMG-20260607-WA0048.jpg", createdAt: Date.now() },
+  { id: 14, name: "Secadora", category: "Belleza", price: 230, description: "Secadora", image: "images/IMG-20260607-WA0049.jpg", createdAt: Date.now() },
+  { id: 15, name: "Lámpara Aspas Abatibles", category: "Hogar", price: 340, description: "Lámpara Aspas Abatibles", image: "images/IMG-20260607-WA0050.jpg", createdAt: Date.now() },
+  { id: 16, name: "Pistola Masajeadora", category: "Salud", price: 350, description: "Pistola Masajeadora", image: "images/IMG-20260607-WA0051.jpg", createdAt: Date.now() },
+  { id: 17, name: "Set de Herramientas 46pzs", category: "Herramientas", price: 150, description: "Set de Herramientas 46pzs", image: "images/IMG-20260607-WA0052.jpg", createdAt: Date.now() },
+  { id: 18, name: "Lámpara esfera de cristal", category: "Hogar", price: 90, description: "Lámpara esfera de cristal", image: "images/IMG-20260607-WA0053.jpg", createdAt: Date.now() },
+  { id: 19, name: "Cinta doble cara", category: "Hogar", price: 30, description: "Cinta doble cara", image: "images/IMG-20260607-WA0054.jpg", createdAt: Date.now() },
+  { id: 20, name: "Purificador de Agua", category: "Hogar", price: 170, description: "Purificador de Agua", image: "images/IMG-20260607-WA0055.jpg", createdAt: Date.now() },
+  { id: 21, name: "Ventilador Cinnamoroll / My Melody", category: "Accesorios", price: 75, description: "Ventilador Cinnamoroll / My Melody", image: "images/IMG-20260607-WA0056.jpg", createdAt: Date.now() },
+  { id: 22, name: "Capibara peluche con mochila", category: "Juguetes", price: 190, description: "Capibara peluche con mochila", image: "images/IMG-20260607-WA0057.jpg", createdAt: Date.now() },
+  { id: 23, name: "Soquet Portalámparas Con Control", category: "Hogar", price: 125, description: "Soquet Portalámparas Con Control", image: "images/IMG-20260607-WA0058.jpg", createdAt: Date.now() },
+  { id: 24, name: "Teclado Gaming Iluminado", category: "Tecnología", price: 230, description: "Teclado Gaming Iluminado", image: "images/IMG-20260607-WA0059.jpg", createdAt: Date.now() },
+  { id: 25, name: "Rizadora", category: "Belleza", price: 200, description: "Rizadora", image: "images/IMG-20260607-WA0060.jpg", createdAt: Date.now() },
+  { id: 26, name: "Lámpara recargable", category: "Hogar", price: 200, description: "Lámpara recargable", image: "images/IMG-20260607-WA0061.jpg", createdAt: Date.now() },
+  { id: 27, name: "Cable multi entradas", category: "Tecnología", price: 50, description: "Cable multi entradas", image: "images/IMG-20260607-WA0062.jpg", createdAt: Date.now() },
+  { id: 28, name: "Trapos microfibra", category: "Hogar", price: 30, description: "Trapos microfibra", image: "images/IMG-20260607-WA0063.jpg", createdAt: Date.now() },
+  { id: 29, name: "Batidora", category: "Cocina", price: 130, description: "Batidora", image: "images/IMG-20260607-WA0064.jpg", createdAt: Date.now() },
+  { id: 30, name: "Lámpara tipo Minero", category: "Herramientas", price: 50, description: "Lámpara tipo Minero", image: "images/IMG-20260607-WA0065.jpg", createdAt: Date.now() },
+  { id: 31, name: "Power Socket Multicontacto", category: "Hogar", price: 140, description: "Power Socket Multicontacto", image: "images/IMG-20260607-WA0066.jpg", createdAt: Date.now() },
+  { id: 32, name: "Teclado con mouse", category: "Tecnología", price: 160, description: "Teclado con mouse", image: "images/IMG-20260607-WA0067.jpg", createdAt: Date.now() },
+  { id: 33, name: "Cargador Para Auto Con Luz", category: "Accesorios", price: 180, description: "Cargador Para Auto Con Luz", image: "images/IMG-20260607-WA0068.jpg", createdAt: Date.now() },
+  { id: 34, name: "Luz de Ambientación Auto", category: "Accesorios", price: 160, description: "Luz de Ambientación Auto", image: "images/IMG-20260607-WA0069.jpg", createdAt: Date.now() },
+  { id: 35, name: "Crepe Maker", category: "Cocina", price: 340, description: "Máquina para crepas", image: "images/IMG-20260607-WA0070.jpg", createdAt: Date.now() },
+  { id: 36, name: "Dispensador de agua", category: "Hogar", price: 110, description: "Dispensador de agua", image: "images/IMG-20260607-WA0071.jpg", createdAt: Date.now() },
+  { id: 37, name: "Espejo con luz plegable", category: "Belleza", price: 120, description: "Espejo con luz plegable", image: "images/IMG-20260607-WA0072.jpg", createdAt: Date.now() },
+  { id: 38, name: "Vaso Happy Mini-Cool", category: "Hogar", price: 90, description: "Vaso Happy Mini-Cool", image: "images/IMG-20260607-WA0073.jpg", createdAt: Date.now() },
+  { id: 39, name: "Ventilador de cuello", category: "Accesorios", price: 100, description: "Ventilador de cuello", image: "images/IMG-20260607-WA0074.jpg", createdAt: Date.now() },
+  { id: 40, name: "Báscula personal", category: "Salud", price: 180, description: "Báscula personal", image: "images/IMG-20260607-WA0075.jpg", createdAt: Date.now() },
+  { id: 41, name: "Organizador para baño", category: "Hogar", price: 300, description: "Organizador para baño", image: "images/IMG-20260607-WA0076.jpg", createdAt: Date.now() },
+  { id: 42, name: "Llaveros capibara", category: "Accesorios", price: 90, description: "Llaveros capibara", image: "images/IMG-20260607-WA0077.jpg", createdAt: Date.now() },
+  { id: 43, name: "Letrero LED Matrix", category: "Tecnología", price: 500, description: "Letrero LED Matrix", image: "images/IMG-20260607-WA0078.jpg", createdAt: Date.now() },
+  { id: 44, name: "Reloj despertador con cargador", category: "Tecnología", price: 200, description: "Reloj despertador con Wireless Charger", image: "images/IMG-20260607-WA0079.jpg", createdAt: Date.now() },
+  { id: 45, name: "Power Bank 10000mAh", category: "Tecnología", price: 190, description: "Power Bank 10000mAh", image: "images/IMG-20260607-WA0080.jpg", createdAt: Date.now() },
+  { id: 46, name: "WiFi Repeater", category: "Tecnología", price: 190, description: "WiFi Repeater 1200Mbps", image: "images/IMG-20260607-WA0081.jpg", createdAt: Date.now() },
+  { id: 47, name: "Reflector Solar", category: "Hogar", price: 250, description: "Reflector Solar", image: "images/IMG-20260607-WA0082.jpg", createdAt: Date.now() },
+  { id: 48, name: "Lámpara Solar", category: "Hogar", price: 220, description: "Lámpara Solar LED-1288", image: "images/IMG-20260607-WA0083.jpg", createdAt: Date.now() },
+  { id: 49, name: "Sandwich Maker", category: "Cocina", price: 330, description: "Sandwich Maker Sonifer", image: "images/IMG-20260607-WA0084.jpg", createdAt: Date.now() },
+  { id: 50, name: "Mini lámpara llavero", category: "Accesorios", price: 45, description: "Keychain Light", image: "images/IMG-20260607-WA0085.jpg", createdAt: Date.now() },
+  { id: 51, name: "Letrero LED Matrix Largo", category: "Tecnología", price: 460, description: "Letrero LED Matrix Largo", image: "images/IMG-20260607-WA0086.jpg", createdAt: Date.now() }
 ];
 
 // ─── State ───
@@ -37,11 +79,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ─── Persistence ───
 function loadProducts() {
-  const saved = localStorage.getItem("miau_products_v3");
+  const saved = localStorage.getItem("miau_products_v4");
   if (saved) { try { products = JSON.parse(saved); } catch { products = [...DEFAULT_PRODUCTS]; saveProducts(); } }
   else { products = [...DEFAULT_PRODUCTS]; saveProducts(); }
 }
-function saveProducts() { localStorage.setItem("miau_products_v3", JSON.stringify(products)); }
+function saveProducts() { localStorage.setItem("miau_products_v4", JSON.stringify(products)); }
 
 function loadCart() {
   const saved = localStorage.getItem("miau_cart");
